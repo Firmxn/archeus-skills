@@ -1,25 +1,60 @@
 # Archeus Skills
 
-A collection of AI agent skills for the Archeus ecosystem (OpenBot, Ghostex, OpenCode, Claude Code, Codex).
+A curated collection of AI agent skills for **Antigravity (`agy`)**, **OpenBot**, **Ghostex**, **OpenCode**, **Claude Code**, and **Codex**.
 
-## Skills
+![Skills](https://img.shields.io/badge/skills-7-blue) ![Harness](https://img.shields.io/badge/compatible-Antigravity%20(agy)%20%7C%20OpenBot%20%7C%20Ghostex%20%7C%20Claude%20Code%20%7C%20Codex-111827)
 
-| Skill | Description | Location |
-| :--- | :--- | :--- |
-| `figcraft-mcp-connect` | Fast connection, port `7979` verification, control channel recovery, and active document selection for FigCraft MCP (`--attach`). | [`skills/figcraft-mcp-connect/`](skills/figcraft-mcp-connect/SKILL.md) |
-| `figma-ui-build` | Design and build clean UI on Figma Desktop using `gethopp/figma-mcp-bridge` (auto-layout, nested radius, components/variants, `run_script`, and `get_screenshot` verification). | [`skills/figma-ui-build/`](skills/figma-ui-build/SKILL.md) |
-| `figma-ui-audit` | Visual and UX audit for Figma designs or screenshots (WCAG AA contrast, cognitive load, spacing, states, and anti-slop rules with `P0–P3` scoring). | [`skills/figma-ui-audit/`](skills/figma-ui-audit/SKILL.md) |
-| `syncthing-vault-sync` | Set up and troubleshoot two-way Markdown/Obsidian vault synchronization via Syncthing CLI `v2+`, `.stignore` hygiene, and Simple File Versioning. | [`skills/syncthing-vault-sync/`](skills/syncthing-vault-sync/SKILL.md) |
-| `grilling` | Design-tree interview to stress-test plans or brainstorm approaches (customized triggers from [`mattpocock/skills`](https://github.com/mattpocock/skills)). | [`skills/grilling/`](skills/grilling/SKILL.md) |
-| `to-questionnaire` | Turn unresolved decisions into a structured async questionnaire (auto-trigger enabled, adapted from [`mattpocock/skills`](https://github.com/mattpocock/skills)). | [`skills/to-questionnaire/`](skills/to-questionnaire/SKILL.md) |
-| `wait-what` | Stop, clarify, and re-pitch ambiguous or conflicting instructions (auto-trigger enabled, adapted from [`mattpocock/skills`](https://github.com/mattpocock/skills)). | [`skills/wait-what/`](skills/wait-what/SKILL.md) |
+## How These Skills Work Together
+
+![Archeus Skills Map](assets/skill-map.svg)
+
+---
+
+## Skills by Workflow
+
+### 1. Design & Canvas
+Build and critique UI directly in Figma Desktop, or connect reliably to FigCraft.
+
+| Skill | Role | Pairs With | Link |
+| :--- | :--- | :--- | :--- |
+| **`figma-ui-build`** | Build UI frames, auto-layout, nested radii, components, and variants via `gethopp/figma-mcp-bridge` (includes ACP HTTP RPC fallback & timeout guards). | `figma-ui-audit` *(+ `ui-ux-pro-max`)* | [`skills/figma-ui-build/`](skills/figma-ui-build/SKILL.md) |
+| **`figma-ui-audit`** | Audit Figma frames or screenshots across contrast (WCAG AA), cognitive load, spacing, states, and anti-slop rules with `P0–P3` scoring. | `figma-ui-build` | [`skills/figma-ui-audit/`](skills/figma-ui-audit/SKILL.md) |
+| **`figcraft-mcp-connect`** | Connect, verify port `7979`, recover control channels, and target active tabs in FigCraft MCP (`--attach`) without netstat false negatives. | Standalone *(FigCraft workflow)* | [`skills/figcraft-mcp-connect/`](skills/figcraft-mcp-connect/SKILL.md) |
+
+### 2. Thinking & Alignment
+Clarify messy requests, stress-test plans, or turn open questions into async forms. *(Customized auto-triggers adapted from [`mattpocock/skills`](https://github.com/mattpocock/skills).)*
+
+| Skill | Role | Pairs With | Link |
+| :--- | :--- | :--- | :--- |
+| **`wait-what`** | Stop and re-pitch when instructions are ambiguous, conflicting, or unclear *(auto-trigger enabled)*. | `grilling`, `to-questionnaire` | [`skills/wait-what/`](skills/wait-what/SKILL.md) |
+| **`grilling`** | Relentless design-tree interview to stress-test plans or brainstorm approaches *(merged upstream `1fffdf0` + `brainstorm` trigger)*. | `wait-what` | [`skills/grilling/`](skills/grilling/SKILL.md) |
+| **`to-questionnaire`** | Turn unresolved decisions into a structured Markdown questionnaire for async or third-party fill-in *(auto-trigger enabled)*. | `wait-what` | [`skills/to-questionnaire/`](skills/to-questionnaire/SKILL.md) |
+
+### 3. Sync & Infrastructure
+Repeatable machine setup and vault synchronization.
+
+| Skill | Role | Pairs With | Link |
+| :--- | :--- | :--- | :--- |
+| **`syncthing-vault-sync`** | Two-way Markdown/Obsidian vault sync across Linux (`systemd`) and Windows/desktop using Syncthing CLI `v2+`, `.stignore`, and Simple File Versioning. | Standalone | [`skills/syncthing-vault-sync/`](skills/syncthing-vault-sync/SKILL.md) |
+
+---
 
 ## Installation
 
-Via the [`skills`](https://github.com/vercel-labs/skills) CLI:
+Install via the [`skills`](https://github.com/vercel-labs/skills) CLI:
 
 ```bash
-npx skills add Firmxn/archeus-skills
+# Install all skills
+npx skills add Firmxn/archeus-skills -g -y
+
+# Design & Figma pack only
+npx skills add Firmxn/archeus-skills@figma-ui-build -g -y
+npx skills add Firmxn/archeus-skills@figma-ui-audit -g -y
+
+# Thinking & Alignment pack only
+npx skills add Firmxn/archeus-skills@wait-what -g -y
+npx skills add Firmxn/archeus-skills@grilling -g -y
+npx skills add Firmxn/archeus-skills@to-questionnaire -g -y
 ```
 
-Or copy the desired folder inside `skills/` directly into your agent's skills directory (e.g., `~/.agents/skills/`).
+Or copy any folder inside `skills/` directly into your agent's skills directory (e.g. `~/.agents/skills/`).

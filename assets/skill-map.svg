@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 390" width="920" height="390" fill="none">
+  <defs>
+    <style>
+      .title { font: 700 13px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #94A3B8; letter-spacing: 0.08em; }
+      .name { font: 600 14px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #F8FAFC; }
+      .desc { font: 400 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #94A3B8; }
+      .edge { font: 500 11px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #CBD5E1; }
+      .tag { font: 600 11px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    </style>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38BDF8"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#A78BFA"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="0" y="0" width="920" height="390" rx="16" fill="#0B1120"/>
+  <rect x="0.5" y="0.5" width="919" height="389" rx="15.5" stroke="#1E293B"/>
+
+  <!-- Section 1: Design & Canvas -->
+  <rect x="20" y="20" width="880" height="112" rx="12" fill="#0F172A" stroke="#1E293B"/>
+  <text x="36" y="42" class="title">DESIGN &amp; CANVAS</text>
+  <rect x="780" y="28" width="104" height="20" rx="10" fill="#0EA5E9" fill-opacity="0.14"/>
+  <text x="832" y="42" text-anchor="middle" class="tag" fill="#38BDF8">Figma / FigCraft</text>
+
+  <rect x="36" y="56" width="248" height="60" rx="10" fill="#1E293B" stroke="#38BDF8" stroke-opacity="0.45"/>
+  <text x="52" y="80" class="name">figma-ui-build</text>
+  <text x="52" y="100" class="desc">Auto-layout, components &amp; RPC</text>
+
+  <line x1="284" y1="86" x2="346" y2="86" stroke="#38BDF8" stroke-width="1.8" marker-end="url(#arrow-blue)"/>
+  <text x="315" y="78" text-anchor="middle" class="edge">audit</text>
+
+  <rect x="354" y="56" width="248" height="60" rx="10" fill="#1E293B" stroke="#38BDF8" stroke-opacity="0.45"/>
+  <text x="370" y="80" class="name">figma-ui-audit</text>
+  <text x="370" y="100" class="desc">WCAG AA, craft &amp; P0–P3 score</text>
+
+  <rect x="636" y="56" width="248" height="60" rx="10" fill="#1E293B" stroke="#475569"/>
+  <text x="652" y="80" class="name">figcraft-mcp-connect</text>
+  <text x="652" y="100" class="desc">FigCraft port 7979 &amp; --attach</text>
+
+  <!-- Section 2: Thinking & Alignment -->
+  <rect x="20" y="148" width="880" height="122" rx="12" fill="#0F172A" stroke="#1E293B"/>
+  <text x="36" y="170" class="title">THINKING &amp; ALIGNMENT</text>
+  <rect x="752" y="156" width="132" height="20" rx="10" fill="#8B5CF6" fill-opacity="0.16"/>
+  <text x="818" y="170" text-anchor="middle" class="tag" fill="#A78BFA">Auto-Trigger Suite</text>
+
+  <rect x="36" y="186" width="236" height="68" rx="10" fill="#1E293B" stroke="#A78BFA" stroke-opacity="0.45"/>
+  <text x="52" y="212" class="name">wait-what</text>
+  <text x="52" y="232" class="desc">Clarify &amp; re-pitch messy briefs</text>
+
+  <!-- Branching arrows from wait-what -->
+  <path d="M 272 206 C 306 206, 306 196, 346 196" stroke="#A78BFA" stroke-width="1.8" marker-end="url(#arrow-purple)"/>
+  <text x="309" y="191" text-anchor="middle" class="edge">live</text>
+
+  <path d="M 272 234 C 306 234, 306 244, 346 244" stroke="#A78BFA" stroke-width="1.8" marker-end="url(#arrow-purple)"/>
+  <text x="309" y="256" text-anchor="middle" class="edge">async</text>
+
+  <rect x="354" y="174" width="254" height="40" rx="9" fill="#1E293B" stroke="#A78BFA" stroke-opacity="0.45"/>
+  <text x="370" y="198" class="name">grilling</text>
+  <text x="454" y="198" class="desc">Design tree &amp; brainstorm</text>
+
+  <rect x="354" y="222" width="254" height="40" rx="9" fill="#1E293B" stroke="#A78BFA" stroke-opacity="0.45"/>
+  <text x="370" y="246" class="name">to-questionnaire</text>
+  <text x="514" y="246" class="desc">Async form</text>
+
+  <rect x="636" y="186" width="248" height="68" rx="10" fill="#111827" stroke="#334155" stroke-dasharray="4 4"/>
+  <text x="652" y="212" class="desc" fill="#CBD5E1">Adapted from mattpocock/skills</text>
+  <text x="652" y="232" class="desc">Auto-triggers enabled by default</text>
+
+  <!-- Section 3: Sync & Infrastructure -->
+  <rect x="20" y="286" width="880" height="84" rx="12" fill="#0F172A" stroke="#1E293B"/>
+  <text x="36" y="308" class="title">SYNC &amp; INFRASTRUCTURE</text>
+  <rect x="780" y="294" width="104" height="20" rx="10" fill="#10B981" fill-opacity="0.14"/>
+  <text x="832" y="308" text-anchor="middle" class="tag" fill="#34D399">Standalone</text>
+
+  <rect x="36" y="320" width="848" height="36" rx="9" fill="#1E293B" stroke="#34D399" stroke-opacity="0.4"/>
+  <text x="52" y="343" class="name">syncthing-vault-sync</text>
+  <text x="242" y="343" class="desc">Two-way Markdown/Obsidian vault sync (Linux systemd ↔ Windows/desktop, CLI v2+, .stignore &amp; versioning)</text>
+</svg>
