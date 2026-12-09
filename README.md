@@ -1,22 +1,22 @@
 # Archeus Skills
 
-Koleksi skill AI agent untuk ekosistem Archeus (OpenBot, Ghostex, OpenCode, Claude Code, Codex).
+A collection of AI agent skills for the Archeus ecosystem (OpenBot, Ghostex, OpenCode, Claude Code, Codex).
 
-## Daftar Skill
+## Skills
 
-| Skill | Deskripsi | Lokasi |
+| Skill | Description | Location |
 | :--- | :--- | :--- |
-| `figcraft-mcp-connect` | Prosedur cepat koneksi, verifikasi port `7979`, pemulihan *control channel*, dan pemilihan dokumen aktif pada FigCraft MCP (`--attach`). | [`skills/figcraft-mcp-connect/`](skills/figcraft-mcp-connect/SKILL.md) |
-| `figma-ui-build` | Desain dan bangun UI rapi di Figma Desktop lewat `gethopp/figma-mcp-bridge` (auto-layout, nested radius, komponen/varian, `run_script`, verifikasi `get_screenshot`). | [`skills/figma-ui-build/`](skills/figma-ui-build/SKILL.md) |
-| `figma-ui-audit` | Audit visual dan UX desain Figma atau screenshot (kontras WCAG AA, beban kognitif, spacing, state, dan larangan *anti-slop* dengan skor `P0–P3`). | [`skills/figma-ui-audit/`](skills/figma-ui-audit/SKILL.md) |
-| `syncthing-vault-sync` | Setup dan troubleshooting sinkronisasi 2 arah vault Markdown/Obsidian lewat Syncthing CLI `v2+`, `.stignore`, dan *Simple File Versioning*. | [`skills/syncthing-vault-sync/`](skills/syncthing-vault-sync/SKILL.md) |
+| `figcraft-mcp-connect` | Fast connection, port `7979` verification, control channel recovery, and active document selection for FigCraft MCP (`--attach`). | [`skills/figcraft-mcp-connect/`](skills/figcraft-mcp-connect/SKILL.md) |
+| `figma-ui-build` | Design and build clean UI on Figma Desktop using `gethopp/figma-mcp-bridge` (auto-layout, nested radius, components/variants, `run_script`, and `get_screenshot` verification). | [`skills/figma-ui-build/`](skills/figma-ui-build/SKILL.md) |
+| `figma-ui-audit` | Visual and UX audit for Figma designs or screenshots (WCAG AA contrast, cognitive load, spacing, states, and anti-slop rules with `P0–P3` scoring). | [`skills/figma-ui-audit/`](skills/figma-ui-audit/SKILL.md) |
+| `syncthing-vault-sync` | Set up and troubleshoot two-way Markdown/Obsidian vault synchronization via Syncthing CLI `v2+`, `.stignore` hygiene, and Simple File Versioning. | [`skills/syncthing-vault-sync/`](skills/syncthing-vault-sync/SKILL.md) |
 
-## Cara Pasang
+## Installation
 
-Via [`skills`](https://github.com/vercel-labs/skills) CLI:
+Via the [`skills`](https://github.com/vercel-labs/skills) CLI:
 
 ```bash
 npx skills add Firmxn/archeus-skills
 ```
 
-Atau salin folder di dalam `skills/` langsung ke direktori skill agen masing-masing (mis. `~/.agents/skills/`).
+Or copy the desired folder inside `skills/` directly into your agent's skills directory (e.g., `~/.agents/skills/`).
