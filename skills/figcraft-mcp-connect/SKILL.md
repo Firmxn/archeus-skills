@@ -32,7 +32,9 @@ Jalankan dua cek ini sebelum menyimpulkan status koneksi:
      Atau minta user membuka shortcut **`FigCraft Agent Mode`** secara manual.
 2. **Tes koneksi TCP langsung (definitif):**
    ```powershell
-   (New-Object System.Net.Sockets.TcpClient).Connect("127.0.0.1", 7979)
+   $c = New-Object System.Net.Sockets.TcpClient
+   $c.Connect("127.0.0.1", 7979)
+   $c.Close()
    ```
    - Tidak throw = control channel **HIDUP**.
 
