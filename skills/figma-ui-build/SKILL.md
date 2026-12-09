@@ -11,6 +11,8 @@ Use this skill whenever designing, building, or editing UI in **Figma Desktop** 
 
 1. Confirm **Figma Desktop** is open and the `figma-mcp-bridge` plugin is running in the target file.
 2. Call `list_files` first to get connected `fileKey`s (pass `fileKey` on calls when multiple files are open).
+   - **ACP fallback (when `call_mcp_tool` is not exposed, e.g. `agy` ACP threads):** send JSON requests to `POST http://127.0.0.1:1994/rpc` with payload `{"tool":"<tool_name>","args":{...}}`.
+   - **`Disconnected` / `Unknown file` triage:** if `GET http://127.0.0.1:1994/ping` is healthy but the plugin still shows `Disconnected`, trigger a `selectionchange` on the Figma canvas (click/select a node or toggle selection) for plugin builds prior to the `request-ui-state` patch.
 3. If creating new frames, shapes, SVGs, or variables not covered by dedicated tools, confirm `run_script` is enabled (`FIGMA_BRIDGE_ENABLE_RUN_SCRIPT=1`). If disabled, inform the user instead of failing silently.
 
 ## 1. Inspect Before Building
@@ -47,8 +49,9 @@ Before creating anything new:
 2. Convert it with `create_component_from_node` (note: this returns a **new `nodeId`**; the old ID is replaced).
 3. For variants, name each component `Property=Value` (e.g., `State=Default`, `State=Hover`), then group them with `combine_as_variants` (`ROW` or `COLUMN`, default `gap: 100`).
 
-## 6. Safe `run_script` & Deletions
+## 6. Safe Execution, `run_script` & Deletions
 
+- When calling the HTTP RPC fallback (`Invoke-RestMethod` / `curl`), always enforce a timeout (`-TimeoutSec 15` / `--max-time 15`). **Never** send `run_command` to the background and end the turn in ACP threads.
 - `run_script` body runs as an async function with `figma` in scope; always `return` a **JSON-serializable** object (e.g., `{ id: node.id, name: node.name }`).
 - Prefer dedicated tools (`set_node_properties`, `set_auto_layout`, `set_solid_fill`, `set_text_properties`) over `run_script` whenever available.
 - Use `delete_nodes` (`confirm: true`) for deletions; avoid `.remove()` inside `run_script` unless explicitly needed (`allowRemove: true`).
