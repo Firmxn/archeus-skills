@@ -1,5 +1,5 @@
 ---
-name: figma-bridge-ui
+name: figma-ui-build
 description: Design and build clean UI on Figma Desktop using gethopp/figma-mcp-bridge (auto-layout, components, variants, styles, run_script, and screenshot verification). Use when creating or editing UI frames, components, or layouts in Figma via figma-mcp-bridge.
 ---
 

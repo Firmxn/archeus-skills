@@ -1,5 +1,5 @@
 ---
-name: ui-audit
+name: figma-ui-audit
 description: Audit and critique UI designs in Figma or rendered screenshots across contrast, spacing, typography, cognitive load, states, and anti-slop craft rules. Use when reviewing, auditing, or polishing a UI screen or component before handoff.
 ---
 
