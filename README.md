@@ -1,8 +1,8 @@
 # Archeus Skills
 
-A curated collection of AI agent skills for **Antigravity (`agy`)**, **OpenBot**, **Ghostex**, **OpenCode**, **Claude Code**, and **Codex**.
+Focused AI agent skills for **Figma/FigCraft UI**, **thinking & alignment**, and **vault sync** — built on the open `SKILL.md` standard.
 
-![Skills](https://img.shields.io/badge/skills-7-blue) ![Harness](https://img.shields.io/badge/compatible-Antigravity%20(agy)%20%7C%20OpenBot%20%7C%20Ghostex%20%7C%20Claude%20Code%20%7C%20Codex-111827)
+![Skills](https://img.shields.io/badge/skills-7-blue) ![Compatible](https://img.shields.io/badge/compatible-Antigravity%20(agy)%20%7C%20OpenBot%20%7C%20Ghostex%20%7C%20OpenCode%20%7C%20Claude%20Code%20%7C%20Codex-111827)
 
 ## How These Skills Work Together
 
