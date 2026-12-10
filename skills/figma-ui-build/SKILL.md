@@ -25,12 +25,14 @@ Before creating anything new:
 
 - **Never** generate an entire multi-section page in one blind script call.
 - Build **one section or component at a time** (e.g. Header → Hero → Cards → Footer).
-- After each section, call `get_screenshot` (or `save_screenshots`) and inspect spacing, alignment, contrast, and text clipping before moving to the next section.
+- After each section, call `get_screenshot` (or `save_screenshots`) and inspect spacing, alignment, contrast, shadow edges (no clipping), and text clipping before moving to the next section.
+- **Separate screen-state artboards:** never embed `Loading`, `Empty`, or `Error` state strips inside the main screen (`Screen 1`); place screen-level states on separate variant artboards (`Screen 1b`, `Screen 1c`, `Screen 1d`).
 
 ## 3. Auto Layout, Sizing & Spacing Rules
 
 - Apply `set_auto_layout` to **every `FRAME` container with children**.
   - Never call `set_auto_layout` on a `SECTION` node (Figma API does not support auto-layout on sections; use `fit_to_content` for `SECTION` only).
+- **Shadow clipping (`clipsContent`):** `create_frame` defaults to `clipsContent: true`, which cuts off `DROP_SHADOW`. Set `clipsContent = false` on all wrapper, grid, and section frames containing shadowed children (keep `true` only on root viewport frames and media/thumbnail frames).
 - Use `set_node_constraints` (`MIN`, `MAX`, `CENTER`, `STRETCH`, `SCALE`) only on children of non-auto-layout frames or absolute-positioned auto-layout children.
 - Follow a consistent spacing scale (`0, 4, 8, 12, 16, 24, 32, 40, 48, 64`).
 - **Nested radius rule:** when a child container sits inside a padded parent (`padding < 32`), compute:
@@ -42,12 +44,14 @@ Before creating anything new:
 - For direct styling, use `set_solid_fill`, `set_gradient_fill`, and `set_effects`.
 - For text updates on existing nodes, use `set_text_content` and `set_text_properties` (automatically loads current font).
 - Inside `run_script`, always check `await figma.listAvailableFontsAsync()` and call `await figma.loadFontAsync(...)` before setting `characters` or `fontName`.
+- **Product & catalog imagery:** use item-matched, natural-color photos for product cards/catalogs (avoid random or grayscale placeholders such as random Picsum unless monochrome is explicitly requested).
 
 ## 5. Components & Variants
 
 1. Build and style the base `FRAME` first.
 2. Convert it with `create_component_from_node` (note: this returns a **new `nodeId`**; the old ID is replaced).
 3. For variants, name each component `Property=Value` (e.g., `State=Default`, `State=Hover`), then group them with `combine_as_variants` (`ROW` or `COLUMN`, default `gap: 100`).
+4. **Consistent state showcases:** when displaying component states (`Normal`, `Hover`, `Disabled`), use the **same** sample item/content across every state with an explicit `State: <Name>` label above each variant (never swap different products or badges like `NEW` / `LIMITED` / `SOLD OUT` between states).
 
 ## 6. Safe Execution, `run_script` & Deletions
 

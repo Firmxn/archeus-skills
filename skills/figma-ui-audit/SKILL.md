@@ -24,6 +24,7 @@ Inspect the rendered screenshot and node properties together:
   - Body line length 65–75ch, clear scale/weight steps, no clipped or overflowing text.
 - **States & Completeness:**
   - Verify real copy (no lorem ipsum), plus hover, disabled, loading, error, and empty states where applicable.
+  - **Post-theme migration check:** after any theme switch (e.g., Dark to Light), audit **every** interactive state (`Normal`, `Hover`, `Active`, `Disabled`) for leftover tokens from the old theme, invisible pills/labels, or inverted hover contrast.
   - Touch targets >= 44x44px for mobile/interactive controls (minimum 24x24px WCAG AA).
 
 ## 2. Anti-Slop Bans (Refuse These Defaults)
