@@ -1,8 +1,8 @@
 # Archeus Skills
 
-Focused AI agent skills for **Figma/FigCraft UI**, **thinking & alignment**, and **vault sync** — built on the open `SKILL.md` standard.
+Focused AI agent skills for **Figma/FigCraft UI**, **thinking & alignment**, **Android wireless debugging**, and **vault sync** — built on the open `SKILL.md` standard.
 
-![Skills](https://img.shields.io/badge/skills-7-blue) ![Compatible](https://img.shields.io/badge/compatible-Antigravity%20(agy)%20%7C%20OpenBot%20%7C%20Ghostex%20%7C%20OpenCode%20%7C%20Claude%20Code%20%7C%20Codex-111827)
+![Skills](https://img.shields.io/badge/skills-8-blue) ![Compatible](https://img.shields.io/badge/compatible-Antigravity%20(agy)%20%7C%20OpenBot%20%7C%20Ghostex%20%7C%20OpenCode%20%7C%20Claude%20Code%20%7C%20Codex-111827)
 
 ## How These Skills Work Together
 
@@ -30,7 +30,14 @@ Clarify messy requests, stress-test plans, or turn open questions into async for
 | **`grilling`** | Relentless design-tree interview to stress-test plans or brainstorm approaches *(merged upstream `1fffdf0` + `brainstorm` trigger)*. | `wait-what` | [`skills/grilling/`](skills/grilling/SKILL.md) |
 | **`to-questionnaire`** | Turn unresolved decisions into a structured Markdown questionnaire for async or third-party fill-in *(auto-trigger enabled)*. | `wait-what` | [`skills/to-questionnaire/`](skills/to-questionnaire/SKILL.md) |
 
-### 3. Sync & Infrastructure
+### 3. Mobile Development & Device Debugging
+Keep real Android devices reachable over Wi-Fi for app development and debugging.
+
+| Skill | Role | Pairs With | Link |
+| :--- | :--- | :--- | :--- |
+| **`android-wireless-adb-debugging`** | Pair, reconnect, deploy, inspect logs, and diagnose wireless ADB drops while protecting device trust and network security. | Mobile app development workflows | [`skills/android-wireless-adb-debugging/`](skills/android-wireless-adb-debugging/SKILL.md) |
+
+### 4. Sync & Infrastructure
 Repeatable machine setup and vault synchronization.
 
 | Skill | Role | Pairs With | Link |
@@ -50,6 +57,9 @@ npx skills add Firmxn/archeus-skills -g -y
 # Design & Figma pack only
 npx skills add Firmxn/archeus-skills@figma-ui-build -g -y
 npx skills add Firmxn/archeus-skills@figma-ui-audit -g -y
+
+# Mobile development pack only
+npx skills add Firmxn/archeus-skills@android-wireless-adb-debugging -g -y
 
 # Thinking & Alignment pack only
 npx skills add Firmxn/archeus-skills@wait-what -g -y
