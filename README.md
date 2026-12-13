@@ -1,8 +1,8 @@
 # Archeus Skills
 
-Focused AI agent skills for **Figma/FigCraft UI**, **thinking & alignment**, **Android wireless debugging**, and **vault sync** — built on the open `SKILL.md` standard.
+Focused AI agent skills for **Figma/FigCraft UI**, **thinking & alignment**, **Android wireless debugging**, **vault sync**, **agent platform access**, **token-efficient communication**, **codebase architecture**, and **AI-text humanization** — built on the open `SKILL.md` standard.
 
-![Skills](https://img.shields.io/badge/skills-8-blue) ![Compatible](https://img.shields.io/badge/compatible-Antigravity%20(agy)%20%7C%20OpenBot%20%7C%20Ghostex%20%7C%20OpenCode%20%7C%20Claude%20Code%20%7C%20Codex-111827)
+![Skills](https://img.shields.io/badge/skills-13-blue) ![Compatible](https://img.shields.io/badge/compatible-Antigravity%20(agy)%20%7C%20OpenBot%20%7C%20Ghostex%20%7C%20OpenCode%20%7C%20Claude%20Code%20%7C%20Codex-111827)
 
 ## How These Skills Work Together
 
@@ -44,6 +44,23 @@ Repeatable machine setup and vault synchronization.
 | :--- | :--- | :--- | :--- |
 | **`syncthing-vault-sync`** | Two-way Markdown/Obsidian vault sync across Linux (`systemd`) and Windows/desktop using Syncthing CLI `v2+`, `.stignore`, and Simple File Versioning. | Standalone | [`skills/syncthing-vault-sync/`](skills/syncthing-vault-sync/SKILL.md) |
 
+### 5. Agent Platform Access & Communication
+Tools for agents to reach external platforms and communicate efficiently.
+
+| Skill | Role | Pairs With | Link |
+| :--- | :--- | :--- | :--- |
+| **`agent-reach`** | Read-only CLI wrapper for [`Panniantong/Agent-Reach`](https://github.com/Panniantong/Agent-Reach) v1.6.1 — web, YouTube transcripts, GitHub, Reddit, X, LinkedIn, Instagram, Facebook, Bilibili, V2EX, and more. JSON output. | `research`, `find-skills` | [`skills/agent-reach/`](skills/agent-reach/SKILL.md) |
+| **`caveman`** | Terse voice from [`JuliusBrussee/caveman`](https://github.com/JuliusBrussee/caveman) — answer first, fluff gone, every technical fact kept. Trigger: `/caveman`, "be brief". | `caveman-ultra`, `humanizer` | [`skills/caveman/`](skills/caveman/SKILL.md) |
+| **`caveman-ultra`** | Extreme compression for DM/channel status — max char savings, zero data loss. Mandatory for 11 agents (Executor, Reviewer, Documenter, etc.). | `caveman` | [`skills/caveman-ultra/`](skills/caveman-ultra/SKILL.md) |
+
+### 6. Codebase Architecture & AI-Text Quality
+Deep module vocabulary and AI-tell removal for prose.
+
+| Skill | Role | Pairs With | Link |
+| :--- | :--- | :--- | :--- |
+| **`codebase-design`** | Shared vocabulary for deep modules (interface, seam, testability, AI-navigability) from [`mattpocock/skills`](https://github.com/mattpocock/skills). Use for "architect this", "design this". | `pstack-architect`, `implement-spec` | [`skills/codebase-design/`](skills/codebase-design/SKILL.md) |
+| **`humanizer`** | Rewrite AI-sounding text to read like the writer (Indonesian/English). Removes: not-X-but-Y, forced triads, dashes everywhere, sales language, stock AI words. Embedded mode in 10 agents. | `caveman`, `pstack-unslop` | [`skills/humanizer/`](skills/humanizer/SKILL.md) |
+
 ---
 
 ## Installation
@@ -65,6 +82,15 @@ npx skills add Firmxn/archeus-skills@android-wireless-adb-debugging -g -y
 npx skills add Firmxn/archeus-skills@wait-what -g -y
 npx skills add Firmxn/archeus-skills@grilling -g -y
 npx skills add Firmxn/archeus-skills@to-questionnaire -g -y
+
+# Communication & Platform Access pack
+npx skills add Firmxn/archeus-skills@agent-reach -g -y
+npx skills add Firmxn/archeus-skills@caveman -g -y
+npx skills add Firmxn/archeus-skills@caveman-ultra -g -y
+
+# Codebase & Prose Quality pack
+npx skills add Firmxn/archeus-skills@codebase-design -g -y
+npx skills add Firmxn/archeus-skills@humanizer -g -y
 ```
 
 Or copy any folder inside `skills/` directly into your agent's skills directory (e.g. `~/.agents/skills/`).
