@@ -58,7 +58,7 @@ Deep module vocabulary and AI-tell removal for prose.
 
 | Skill | Role | Pairs With | Link |
 | :--- | :--- | :--- | :--- |
-| **`codebase-design`** | Shared vocabulary for deep modules (interface, seam, testability, AI-navigability) from [`mattpocock/skills`](https://github.com/mattpocock/skills). Use for "architect this", "design this". | `pstack-architect`, `implement-spec` | [`skills/codebase-design/`](skills/codebase-design/SKILL.md) |
+| **`codebase-design`** | Shared vocabulary for deep modules (interface, seam, testability, AI-navigability) from [`mattpocock/skills`](https://github.com/mattpocock/skills). Use for "architect this", "design this". | `grilling`, `to-spec`, `implement-spec`, `code-review` | [`skills/codebase-design/`](skills/codebase-design/SKILL.md) |
 | **`humanizer`** | Rewrite AI-sounding text to read like the writer (Indonesian/English). Removes: not-X-but-Y, forced triads, dashes everywhere, sales language, stock AI words. Embedded mode in 10 agents. | `caveman`, `pstack-unslop` | [`skills/humanizer/`](skills/humanizer/SKILL.md) |
 
 ---
