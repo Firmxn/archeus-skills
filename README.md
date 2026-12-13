@@ -15,56 +15,56 @@ Focused AI agent skills for **Figma/FigCraft UI**, **thinking & alignment**, **A
 ### 1. Design & Canvas
 Build and critique UI directly in Figma Desktop, or connect reliably to FigCraft.
 
-| Skill | Role | Pairs With | Link |
-| :--- | :--- | :--- | :--- |
-| **`figma-ui-build`** | Build UI frames, auto-layout, nested radii, components, and variants via `gethopp/figma-mcp-bridge` (includes ACP HTTP RPC fallback & timeout guards). | `figma-ui-audit` | [`skills/figma-ui-build/`](skills/figma-ui-build/SKILL.md) |
-| **`figma-ui-audit`** | Audit Figma frames or screenshots across contrast (WCAG AA), cognitive load, spacing, states, and anti-slop rules with `P0–P3` scoring. | `figma-ui-build` | [`skills/figma-ui-audit/`](skills/figma-ui-audit/SKILL.md) |
-| **`figcraft-mcp-connect`** | Connect, verify port `7979`, recover control channels, and target active tabs in FigCraft MCP (`--attach`) without netstat false negatives. | Standalone *(FigCraft workflow)* | [`skills/figcraft-mcp-connect/`](skills/figcraft-mcp-connect/SKILL.md) |
+| Skill | Role | Source | Pairs With | Link |
+| :--- | :--- | :--- | :--- | :--- |
+| **`figma-ui-build`** | Build UI frames, auto-layout, nested radii, components, and variants via `gethopp/figma-mcp-bridge` (includes ACP HTTP RPC fallback & timeout guards). | Archeus Native | `figma-ui-audit` | [`skills/figma-ui-build/`](skills/figma-ui-build/SKILL.md) |
+| **`figma-ui-audit`** | Audit Figma frames or screenshots across contrast (WCAG AA), cognitive load, spacing, states, and anti-slop rules with `P0–P3` scoring. | Archeus Native | `figma-ui-build` | [`skills/figma-ui-audit/`](skills/figma-ui-audit/SKILL.md) |
+| **`figcraft-mcp-connect`** | Connect, verify port `7979`, recover control channels, and target active tabs in FigCraft MCP (`--attach`) without netstat false negatives. | Archeus Native | Standalone *(FigCraft workflow)* | [`skills/figcraft-mcp-connect/`](skills/figcraft-mcp-connect/SKILL.md) |
 
 ### 2. Thinking & Alignment
 Clarify messy requests, stress-test plans, or turn open questions into async forms. *(Customized auto-triggers adapted from [`mattpocock/skills`](https://github.com/mattpocock/skills).)*
 
-| Skill | Role | Pairs With | Link |
-| :--- | :--- | :--- | :--- |
-| **`wait-what`** | Stop and re-pitch when instructions are ambiguous, conflicting, or unclear *(auto-trigger enabled)*. | `grilling`, `to-questionnaire`, `triage` | [`skills/wait-what/`](skills/wait-what/SKILL.md) |
-| **`grilling`** | Relentless design-tree interview to stress-test plans or brainstorm approaches *(merged upstream `1fffdf0` + `brainstorm` trigger)*. | `wait-what`, `codebase-design`, `to-spec` | [`skills/grilling/`](skills/grilling/SKILL.md) |
-| **`to-questionnaire`** | Turn unresolved decisions into a structured Markdown questionnaire for async or third-party fill-in *(auto-trigger enabled)*. | `wait-what` | [`skills/to-questionnaire/`](skills/to-questionnaire/SKILL.md) |
-| **`triage`** | Move issues and external PRs through triage roles (`needs-triage` → `ready-for-agent`), verify claims, and write agent-ready briefs. | `grilling`, `wait-what`, `to-tickets` | [`skills/triage/`](skills/triage/SKILL.md) |
+| Skill | Role | Source | Pairs With | Link |
+| :--- | :--- | :--- | :--- | :--- |
+| **`wait-what`** | Stop and re-pitch when instructions are ambiguous, conflicting, or unclear *(auto-trigger enabled)*. | [`mattpocock/skills`](https://github.com/mattpocock/skills) | `grilling`, `to-questionnaire`, `triage` | [`skills/wait-what/`](skills/wait-what/SKILL.md) |
+| **`grilling`** | Relentless design-tree interview to stress-test plans or brainstorm approaches *(merged upstream `1fffdf0` + `brainstorm` trigger)*. | [`mattpocock/skills`](https://github.com/mattpocock/skills) | `wait-what`, `codebase-design`, `to-spec` | [`skills/grilling/`](skills/grilling/SKILL.md) |
+| **`to-questionnaire`** | Turn unresolved decisions into a structured Markdown questionnaire for async or third-party fill-in *(auto-trigger enabled)*. | [`mattpocock/skills`](https://github.com/mattpocock/skills) | `wait-what` | [`skills/to-questionnaire/`](skills/to-questionnaire/SKILL.md) |
+| **`triage`** | Move issues and external PRs through triage roles (`needs-triage` → `ready-for-agent`), verify claims, and write agent-ready briefs. | [`mattpocock/skills`](https://github.com/mattpocock/skills) | `grilling`, `wait-what`, `to-tickets` | [`skills/triage/`](skills/triage/SKILL.md) |
 
 ### 3. Mobile Development & Device Debugging
 Keep real Android devices reachable over Wi-Fi for app development and debugging.
 
-| Skill | Role | Pairs With | Link |
-| :--- | :--- | :--- | :--- |
-| **`android-wireless-adb-debugging`** | Pair, reconnect, deploy, inspect logs, and diagnose wireless ADB drops while protecting device trust and network security. | Mobile app development workflows | [`skills/android-wireless-adb-debugging/`](skills/android-wireless-adb-debugging/SKILL.md) |
+| Skill | Role | Source | Pairs With | Link |
+| :--- | :--- | :--- | :--- | :--- |
+| **`android-wireless-adb-debugging`** | Pair, reconnect, deploy, inspect logs, and diagnose wireless ADB drops while protecting device trust and network security. | Archeus Native | Mobile app development workflows | [`skills/android-wireless-adb-debugging/`](skills/android-wireless-adb-debugging/SKILL.md) |
 
 ### 4. Sync & Infrastructure
 Repeatable machine setup and vault synchronization.
 
-| Skill | Role | Pairs With | Link |
-| :--- | :--- | :--- | :--- |
-| **`syncthing-vault-sync`** | Two-way Markdown/Obsidian vault sync across Linux (`systemd`) and Windows/desktop using Syncthing CLI `v2+`, `.stignore`, and Simple File Versioning. | Standalone | [`skills/syncthing-vault-sync/`](skills/syncthing-vault-sync/SKILL.md) |
+| Skill | Role | Source | Pairs With | Link |
+| :--- | :--- | :--- | :--- | :--- |
+| **`syncthing-vault-sync`** | Two-way Markdown/Obsidian vault sync across Linux (`systemd`) and Windows/desktop using Syncthing CLI `v2+`, `.stignore`, and Simple File Versioning. | Archeus Native | Standalone | [`skills/syncthing-vault-sync/`](skills/syncthing-vault-sync/SKILL.md) |
 
 ### 5. Agent Platform Access & Communication
 Tools for agents to reach external platforms and communicate efficiently.
 
-| Skill | Role | Pairs With | Link |
-| :--- | :--- | :--- | :--- |
-| **`agent-reach`** | Read-only CLI wrapper for [`Panniantong/Agent-Reach`](https://github.com/Panniantong/Agent-Reach) v1.6.1 — web, YouTube transcripts, GitHub, Reddit, X, LinkedIn, Instagram, Facebook, Bilibili, V2EX, and more. JSON output. | Standalone *(read-only platform CLI)* | [`skills/agent-reach/`](skills/agent-reach/SKILL.md) |
-| **`caveman`** | Terse voice from [`JuliusBrussee/caveman`](https://github.com/JuliusBrussee/caveman) — answer first, fluff gone, every technical fact kept. Active in OpenBot (18 agents) & Ghostex `Chief Coordinator`. Trigger: `/caveman`, "be brief". | `caveman-ultra`, `humanizer`, `handoff` | [`skills/caveman/`](skills/caveman/SKILL.md) |
-| **`caveman-ultra`** | Extreme compression for DM/channel status (adapted from [`JuliusBrussee/caveman`](https://github.com/JuliusBrussee/caveman)) — max char savings, zero data loss. Mandatory for 11 OpenBot agents. | `caveman` | [`skills/caveman-ultra/`](skills/caveman-ultra/SKILL.md) |
-| **`handoff`** | Compact the current conversation into a clean handoff doc in `$TMPDIR` with `Suggested Skills` for fresh sessions (`Chief Coordinator` / `Documenter` / `Chief`). From [`mattpocock/skills`](https://github.com/mattpocock/skills). | `caveman` | [`skills/handoff/`](skills/handoff/SKILL.md) |
+| Skill | Role | Source | Pairs With | Link |
+| :--- | :--- | :--- | :--- | :--- |
+| **`agent-reach`** | Read-only CLI wrapper v1.6.1 — web, YouTube transcripts, GitHub, Reddit, X, LinkedIn, Instagram, Facebook, Bilibili, V2EX, and more. JSON output. | [`Panniantong/Agent-Reach`](https://github.com/Panniantong/Agent-Reach) | Standalone *(read-only platform CLI)* | [`skills/agent-reach/`](skills/agent-reach/SKILL.md) |
+| **`caveman`** | Terse voice — answer first, fluff gone, every technical fact kept. Active in OpenBot (18 agents) & Ghostex `Chief Coordinator`. Trigger: `/caveman`, "be brief". | [`JuliusBrussee/caveman`](https://github.com/JuliusBrussee/caveman) | `caveman-ultra`, `humanizer`, `handoff` | [`skills/caveman/`](skills/caveman/SKILL.md) |
+| **`caveman-ultra`** | Extreme compression for DM/channel status — max char savings, zero data loss. Mandatory for 11 OpenBot agents. | [`JuliusBrussee/caveman`](https://github.com/JuliusBrussee/caveman) | `caveman` | [`skills/caveman-ultra/`](skills/caveman-ultra/SKILL.md) |
+| **`handoff`** | Compact the current conversation into a clean handoff doc in `$TMPDIR` with `Suggested Skills` for fresh sessions (`Chief Coordinator` / `Documenter` / `Chief`). | [`mattpocock/skills`](https://github.com/mattpocock/skills) | `caveman` | [`skills/handoff/`](skills/handoff/SKILL.md) |
 
 ### 6. Codebase Architecture, Planning & AI-Text Quality
 Deep module vocabulary, spec/ticket planning (`mattpocock/skills`), and AI-tell removal for prose.
 
-| Skill | Role | Pairs With | Link |
-| :--- | :--- | :--- | :--- |
-| **`codebase-design`** | Shared vocabulary for deep modules (interface, seam, testability, AI-navigability) from [`mattpocock/skills`](https://github.com/mattpocock/skills). Use for "architect this", "design this". | `grilling`, `to-spec`, `to-tickets`, `wayfinder` | [`skills/codebase-design/`](skills/codebase-design/SKILL.md) |
-| **`to-spec`** | Synthesize discussion and codebase seams into a structured spec without re-interviewing. | `grilling`, `codebase-design`, `to-tickets` | [`skills/to-spec/`](skills/to-spec/SKILL.md) |
-| **`to-tickets`** | Break a plan or spec into tracer-bullet vertical-slice tickets with blocking edges. | `to-spec`, `codebase-design`, `wayfinder` | [`skills/to-tickets/`](skills/to-tickets/SKILL.md) |
-| **`wayfinder`** | Map large multi-session work as decision tickets (`wayfinder:map`) until the route is clear. | `grilling`, `to-spec`, `to-tickets` | [`skills/wayfinder/`](skills/wayfinder/SKILL.md) |
-| **`humanizer`** | Rewrite AI-sounding text to read like the writer (ID/EN) from [`blader/humanizer`](https://github.com/blader/humanizer) (`v4.0.0`). Removes: not-X-but-Y, forced triads, dashes everywhere, sales language, stock AI words. Embedded mode in 10 agents. | `caveman`, `caveman-ultra` | [`skills/humanizer/`](skills/humanizer/SKILL.md) |
+| Skill | Role | Source | Pairs With | Link |
+| :--- | :--- | :--- | :--- | :--- |
+| **`codebase-design`** | Shared vocabulary for deep modules (interface, seam, testability, AI-navigability). Use for "architect this", "design this". | [`mattpocock/skills`](https://github.com/mattpocock/skills) | `grilling`, `to-spec`, `to-tickets`, `wayfinder` | [`skills/codebase-design/`](skills/codebase-design/SKILL.md) |
+| **`to-spec`** | Synthesize discussion and codebase seams into a structured spec without re-interviewing. | [`mattpocock/skills`](https://github.com/mattpocock/skills) | `grilling`, `codebase-design`, `to-tickets` | [`skills/to-spec/`](skills/to-spec/SKILL.md) |
+| **`to-tickets`** | Break a plan or spec into tracer-bullet vertical-slice tickets with blocking edges. | [`mattpocock/skills`](https://github.com/mattpocock/skills) | `to-spec`, `codebase-design`, `wayfinder` | [`skills/to-tickets/`](skills/to-tickets/SKILL.md) |
+| **`wayfinder`** | Map large multi-session work as decision tickets (`wayfinder:map`) until the route is clear. | [`mattpocock/skills`](https://github.com/mattpocock/skills) | `grilling`, `to-spec`, `to-tickets` | [`skills/wayfinder/`](skills/wayfinder/SKILL.md) |
+| **`humanizer`** | Rewrite AI-sounding text to read like the writer (ID/EN, `v4.0.0`). Removes: not-X-but-Y, forced triads, dashes everywhere, sales language, stock AI words. Embedded mode in 10 agents. | [`blader/humanizer`](https://github.com/blader/humanizer) | `caveman`, `caveman-ultra` | [`skills/humanizer/`](skills/humanizer/SKILL.md) |
 
 ---
 
