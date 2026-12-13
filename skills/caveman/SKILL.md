@@ -42,10 +42,11 @@ pstack: poteto's agent workflows. 58 sub-skill. poteto-mode = laziness + subtrac
 | `caveman` | Standar: jawab dulu, fakta lengkap, ringkas |
 | `caveman-ultra` | Ekstrem: hemat karakter maksimal, tetap utuh data |
 
-## 5. Integrasi OpenBot
+## 5. Integrasi OpenBot & Ghostex
 
-- **Agent pakai:** Techlyc, Weber, Muskey, Remotioner, Director, Medlyc, Documenter, Telegram Orchestrator, Chief, Copyly, Reviewer, Dogter, Notely, Personacth, Poster, Growly, Researcher, Orchestrator (18 agent)
-- **Agent pakai `caveman-ultra`:** Scoutly, Cleaner, Weber, Muskey, Remotioner, Documenter, Reviewer, Dogter, Notely, Executor, Poster (11 agent)
+- **OpenBot (18 agent):** Techlyc, Weber, Muskey, Remotioner, Director, Medlyc, Documenter, Telegram Orchestrator, Chief, Copyly, Reviewer, Dogter, Notely, Personacth, Poster, Growly, Researcher, Orchestrator
+- **OpenBot `caveman-ultra` (11 agent):** Scoutly, Cleaner, Weber, Muskey, Remotioner, Documenter, Reviewer, Dogter, Notely, Executor, Poster
+- **Ghostex:** `Chief Coordinator` (`C`, Wajib per Aturan 8 `ghostex-workflow-v2.md` untuk relay & komunikasi ke user)
 - **Auto-trigger:** user bilang trigger di atas; stay on sampai "stop caveman" / "normal mode"
 
 ## 6. Repo Asli vs Adaptasi

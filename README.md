@@ -2,7 +2,7 @@
 
 Focused AI agent skills for **Figma/FigCraft UI**, **thinking & alignment**, **Android wireless debugging**, **vault sync**, **agent platform access**, **token-efficient communication**, **codebase architecture**, and **AI-text humanization** — built on the open `SKILL.md` standard.
 
-![Skills](https://img.shields.io/badge/skills-13-blue) ![Compatible](https://img.shields.io/badge/compatible-Antigravity%20(agy)%20%7C%20OpenBot%20%7C%20Ghostex%20%7C%20OpenCode%20%7C%20Claude%20Code%20%7C%20Codex-111827)
+![Skills](https://img.shields.io/badge/skills-14-blue) ![Compatible](https://img.shields.io/badge/compatible-Antigravity%20(agy)%20%7C%20OpenBot%20%7C%20Ghostex%20%7C%20OpenCode%20%7C%20Claude%20Code%20%7C%20Codex-111827)
 
 ## How These Skills Work Together
 
@@ -50,8 +50,9 @@ Tools for agents to reach external platforms and communicate efficiently.
 | Skill | Role | Pairs With | Link |
 | :--- | :--- | :--- | :--- |
 | **`agent-reach`** | Read-only CLI wrapper for [`Panniantong/Agent-Reach`](https://github.com/Panniantong/Agent-Reach) v1.6.1 — web, YouTube transcripts, GitHub, Reddit, X, LinkedIn, Instagram, Facebook, Bilibili, V2EX, and more. JSON output. | Standalone *(read-only platform CLI)* | [`skills/agent-reach/`](skills/agent-reach/SKILL.md) |
-| **`caveman`** | Terse voice from [`JuliusBrussee/caveman`](https://github.com/JuliusBrussee/caveman) — answer first, fluff gone, every technical fact kept. Trigger: `/caveman`, "be brief". | `caveman-ultra`, `humanizer` | [`skills/caveman/`](skills/caveman/SKILL.md) |
-| **`caveman-ultra`** | Extreme compression for DM/channel status — max char savings, zero data loss. Mandatory for 11 agents (Executor, Reviewer, Documenter, etc.). | `caveman` | [`skills/caveman-ultra/`](skills/caveman-ultra/SKILL.md) |
+| **`caveman`** | Terse voice from [`JuliusBrussee/caveman`](https://github.com/JuliusBrussee/caveman) — answer first, fluff gone, every technical fact kept. Active in OpenBot (18 agents) & Ghostex `Chief Coordinator`. Trigger: `/caveman`, "be brief". | `caveman-ultra`, `humanizer`, `handoff` | [`skills/caveman/`](skills/caveman/SKILL.md) |
+| **`caveman-ultra`** | Extreme compression for DM/channel status — max char savings, zero data loss. Mandatory for 11 OpenBot agents (Executor, Reviewer, Documenter, etc.). | `caveman` | [`skills/caveman-ultra/`](skills/caveman-ultra/SKILL.md) |
+| **`handoff`** | Compact the current conversation into a clean handoff doc in `$TMPDIR` with `Suggested Skills` for fresh sessions (`Chief Coordinator` / `Documenter` / `Chief`). From [`mattpocock/skills`](https://github.com/mattpocock/skills). | `caveman` | [`skills/handoff/`](skills/handoff/SKILL.md) |
 
 ### 6. Codebase Architecture & AI-Text Quality
 Deep module vocabulary and AI-tell removal for prose.
@@ -87,6 +88,7 @@ npx skills add Firmxn/archeus-skills@to-questionnaire -g -y
 npx skills add Firmxn/archeus-skills@agent-reach -g -y
 npx skills add Firmxn/archeus-skills@caveman -g -y
 npx skills add Firmxn/archeus-skills@caveman-ultra -g -y
+npx skills add Firmxn/archeus-skills@handoff -g -y
 
 # Codebase & Prose Quality pack
 npx skills add Firmxn/archeus-skills@codebase-design -g -y
