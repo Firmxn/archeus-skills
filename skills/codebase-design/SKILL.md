@@ -59,7 +59,7 @@ Vocabulary bersama untuk desain **deep module**: interface, seam, testability, A
 
 - **Skill lokal:** `local-skill-bbf90b43-0a71-48f8-aa7a-458b506f6d66` (dari `mattpocock/skills`)
 - **Kunci di profil:** `Orchestrator`, `Researcher`, `Reviewer`, `Remotioner` wajib sebut eksplisit di brief
-- **Pairing di repo:** `grilling`, `wait-what` (klarifikasi & stress-test desain sebelum implementasi)
+- **Pairing di repo:** `grilling`, `to-spec`, `to-tickets`, `wayfinder` (alur klarifikasi → arsitektur → spec → tiket)
 
 ## 8. Referensi
 

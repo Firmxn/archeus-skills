@@ -2,7 +2,7 @@
 
 Focused AI agent skills for **Figma/FigCraft UI**, **thinking & alignment**, **Android wireless debugging**, **vault sync**, **agent platform access**, **token-efficient communication**, **codebase architecture**, and **AI-text humanization** — built on the open `SKILL.md` standard.
 
-![Skills](https://img.shields.io/badge/skills-14-blue) ![Compatible](https://img.shields.io/badge/compatible-Antigravity%20(agy)%20%7C%20OpenBot%20%7C%20Ghostex%20%7C%20OpenCode%20%7C%20Claude%20Code%20%7C%20Codex-111827)
+![Skills](https://img.shields.io/badge/skills-18-blue) ![Compatible](https://img.shields.io/badge/compatible-Antigravity%20(agy)%20%7C%20OpenBot%20%7C%20Ghostex%20%7C%20OpenCode%20%7C%20Claude%20Code%20%7C%20Codex-111827)
 
 ## How These Skills Work Together
 
@@ -26,9 +26,10 @@ Clarify messy requests, stress-test plans, or turn open questions into async for
 
 | Skill | Role | Pairs With | Link |
 | :--- | :--- | :--- | :--- |
-| **`wait-what`** | Stop and re-pitch when instructions are ambiguous, conflicting, or unclear *(auto-trigger enabled)*. | `grilling`, `to-questionnaire` | [`skills/wait-what/`](skills/wait-what/SKILL.md) |
-| **`grilling`** | Relentless design-tree interview to stress-test plans or brainstorm approaches *(merged upstream `1fffdf0` + `brainstorm` trigger)*. | `wait-what`, `codebase-design` | [`skills/grilling/`](skills/grilling/SKILL.md) |
+| **`wait-what`** | Stop and re-pitch when instructions are ambiguous, conflicting, or unclear *(auto-trigger enabled)*. | `grilling`, `to-questionnaire`, `triage` | [`skills/wait-what/`](skills/wait-what/SKILL.md) |
+| **`grilling`** | Relentless design-tree interview to stress-test plans or brainstorm approaches *(merged upstream `1fffdf0` + `brainstorm` trigger)*. | `wait-what`, `codebase-design`, `to-spec` | [`skills/grilling/`](skills/grilling/SKILL.md) |
 | **`to-questionnaire`** | Turn unresolved decisions into a structured Markdown questionnaire for async or third-party fill-in *(auto-trigger enabled)*. | `wait-what` | [`skills/to-questionnaire/`](skills/to-questionnaire/SKILL.md) |
+| **`triage`** | Move issues and external PRs through triage roles (`needs-triage` → `ready-for-agent`), verify claims, and write agent-ready briefs. | `grilling`, `wait-what`, `to-tickets` | [`skills/triage/`](skills/triage/SKILL.md) |
 
 ### 3. Mobile Development & Device Debugging
 Keep real Android devices reachable over Wi-Fi for app development and debugging.
@@ -54,12 +55,15 @@ Tools for agents to reach external platforms and communicate efficiently.
 | **`caveman-ultra`** | Extreme compression for DM/channel status — max char savings, zero data loss. Mandatory for 11 OpenBot agents (Executor, Reviewer, Documenter, etc.). | `caveman` | [`skills/caveman-ultra/`](skills/caveman-ultra/SKILL.md) |
 | **`handoff`** | Compact the current conversation into a clean handoff doc in `$TMPDIR` with `Suggested Skills` for fresh sessions (`Chief Coordinator` / `Documenter` / `Chief`). From [`mattpocock/skills`](https://github.com/mattpocock/skills). | `caveman` | [`skills/handoff/`](skills/handoff/SKILL.md) |
 
-### 6. Codebase Architecture & AI-Text Quality
-Deep module vocabulary and AI-tell removal for prose.
+### 6. Codebase Architecture, Planning & AI-Text Quality
+Deep module vocabulary, spec/ticket planning (`mattpocock/skills`), and AI-tell removal for prose.
 
 | Skill | Role | Pairs With | Link |
 | :--- | :--- | :--- | :--- |
-| **`codebase-design`** | Shared vocabulary for deep modules (interface, seam, testability, AI-navigability) from [`mattpocock/skills`](https://github.com/mattpocock/skills). Use for "architect this", "design this". | `grilling`, `wait-what` | [`skills/codebase-design/`](skills/codebase-design/SKILL.md) |
+| **`codebase-design`** | Shared vocabulary for deep modules (interface, seam, testability, AI-navigability) from [`mattpocock/skills`](https://github.com/mattpocock/skills). Use for "architect this", "design this". | `grilling`, `to-spec`, `to-tickets`, `wayfinder` | [`skills/codebase-design/`](skills/codebase-design/SKILL.md) |
+| **`to-spec`** | Synthesize discussion and codebase seams into a structured spec without re-interviewing. | `grilling`, `codebase-design`, `to-tickets` | [`skills/to-spec/`](skills/to-spec/SKILL.md) |
+| **`to-tickets`** | Break a plan or spec into tracer-bullet vertical-slice tickets with blocking edges. | `to-spec`, `codebase-design`, `wayfinder` | [`skills/to-tickets/`](skills/to-tickets/SKILL.md) |
+| **`wayfinder`** | Map large multi-session work as decision tickets (`wayfinder:map`) until the route is clear. | `grilling`, `to-spec`, `to-tickets` | [`skills/wayfinder/`](skills/wayfinder/SKILL.md) |
 | **`humanizer`** | Rewrite AI-sounding text to read like the writer (Indonesian/English). Removes: not-X-but-Y, forced triads, dashes everywhere, sales language, stock AI words. Embedded mode in 10 agents. | `caveman`, `caveman-ultra` | [`skills/humanizer/`](skills/humanizer/SKILL.md) |
 
 ---
@@ -83,6 +87,7 @@ npx skills add Firmxn/archeus-skills@android-wireless-adb-debugging -g -y
 npx skills add Firmxn/archeus-skills@wait-what -g -y
 npx skills add Firmxn/archeus-skills@grilling -g -y
 npx skills add Firmxn/archeus-skills@to-questionnaire -g -y
+npx skills add Firmxn/archeus-skills@triage -g -y
 
 # Communication & Platform Access pack
 npx skills add Firmxn/archeus-skills@agent-reach -g -y
@@ -90,8 +95,11 @@ npx skills add Firmxn/archeus-skills@caveman -g -y
 npx skills add Firmxn/archeus-skills@caveman-ultra -g -y
 npx skills add Firmxn/archeus-skills@handoff -g -y
 
-# Codebase & Prose Quality pack
+# Codebase, Planning & Prose Quality pack
 npx skills add Firmxn/archeus-skills@codebase-design -g -y
+npx skills add Firmxn/archeus-skills@to-spec -g -y
+npx skills add Firmxn/archeus-skills@to-tickets -g -y
+npx skills add Firmxn/archeus-skills@wayfinder -g -y
 npx skills add Firmxn/archeus-skills@humanizer -g -y
 ```
 
