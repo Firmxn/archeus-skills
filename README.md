@@ -52,7 +52,7 @@ Tools for agents to reach external platforms and communicate efficiently.
 | :--- | :--- | :--- | :--- |
 | **`agent-reach`** | Read-only CLI wrapper for [`Panniantong/Agent-Reach`](https://github.com/Panniantong/Agent-Reach) v1.6.1 — web, YouTube transcripts, GitHub, Reddit, X, LinkedIn, Instagram, Facebook, Bilibili, V2EX, and more. JSON output. | Standalone *(read-only platform CLI)* | [`skills/agent-reach/`](skills/agent-reach/SKILL.md) |
 | **`caveman`** | Terse voice from [`JuliusBrussee/caveman`](https://github.com/JuliusBrussee/caveman) — answer first, fluff gone, every technical fact kept. Active in OpenBot (18 agents) & Ghostex `Chief Coordinator`. Trigger: `/caveman`, "be brief". | `caveman-ultra`, `humanizer`, `handoff` | [`skills/caveman/`](skills/caveman/SKILL.md) |
-| **`caveman-ultra`** | Extreme compression for DM/channel status — max char savings, zero data loss. Mandatory for 11 OpenBot agents (Executor, Reviewer, Documenter, etc.). | `caveman` | [`skills/caveman-ultra/`](skills/caveman-ultra/SKILL.md) |
+| **`caveman-ultra`** | Extreme compression for DM/channel status (adapted from [`JuliusBrussee/caveman`](https://github.com/JuliusBrussee/caveman)) — max char savings, zero data loss. Mandatory for 11 OpenBot agents. | `caveman` | [`skills/caveman-ultra/`](skills/caveman-ultra/SKILL.md) |
 | **`handoff`** | Compact the current conversation into a clean handoff doc in `$TMPDIR` with `Suggested Skills` for fresh sessions (`Chief Coordinator` / `Documenter` / `Chief`). From [`mattpocock/skills`](https://github.com/mattpocock/skills). | `caveman` | [`skills/handoff/`](skills/handoff/SKILL.md) |
 
 ### 6. Codebase Architecture, Planning & AI-Text Quality
@@ -64,7 +64,7 @@ Deep module vocabulary, spec/ticket planning (`mattpocock/skills`), and AI-tell 
 | **`to-spec`** | Synthesize discussion and codebase seams into a structured spec without re-interviewing. | `grilling`, `codebase-design`, `to-tickets` | [`skills/to-spec/`](skills/to-spec/SKILL.md) |
 | **`to-tickets`** | Break a plan or spec into tracer-bullet vertical-slice tickets with blocking edges. | `to-spec`, `codebase-design`, `wayfinder` | [`skills/to-tickets/`](skills/to-tickets/SKILL.md) |
 | **`wayfinder`** | Map large multi-session work as decision tickets (`wayfinder:map`) until the route is clear. | `grilling`, `to-spec`, `to-tickets` | [`skills/wayfinder/`](skills/wayfinder/SKILL.md) |
-| **`humanizer`** | Rewrite AI-sounding text to read like the writer (Indonesian/English). Removes: not-X-but-Y, forced triads, dashes everywhere, sales language, stock AI words. Embedded mode in 10 agents. | `caveman`, `caveman-ultra` | [`skills/humanizer/`](skills/humanizer/SKILL.md) |
+| **`humanizer`** | Rewrite AI-sounding text to read like the writer (ID/EN) from [`blader/humanizer`](https://github.com/blader/humanizer) (`v4.0.0`). Removes: not-X-but-Y, forced triads, dashes everywhere, sales language, stock AI words. Embedded mode in 10 agents. | `caveman`, `caveman-ultra` | [`skills/humanizer/`](skills/humanizer/SKILL.md) |
 
 ---
 
@@ -104,3 +104,17 @@ npx skills add Firmxn/archeus-skills@humanizer -g -y
 ```
 
 Or copy any folder inside `skills/` directly into your agent's skills directory (e.g. `~/.agents/skills/`).
+
+---
+
+## Upstream Sources & Attribution
+
+Every skill in this repository is either native to Archeus or an explicit adaptation of an official upstream repo:
+
+| Upstream Repo | Skills in This Repo | Notes |
+| :--- | :--- | :--- |
+| **Archeus Native** (`Firmxn/archeus-skills`) | `figma-ui-build`, `figma-ui-audit`, `figcraft-mcp-connect`, `android-wireless-adb-debugging`, `syncthing-vault-sync` | Built for Figma/FigCraft (`gethopp/figma-mcp-bridge`), Android ADB, and Syncthing `v2+`. |
+| [`mattpocock/skills`](https://github.com/mattpocock/skills) | `wait-what`, `grilling`, `to-questionnaire`, `triage`, `handoff`, `codebase-design`, `to-spec`, `to-tickets`, `wayfinder` | Adapted for OpenBot & Ghostex workflows (with auto-trigger customizations on `wait-what`, `grilling`, `to-questionnaire`). |
+| [`JuliusBrussee/caveman`](https://github.com/JuliusBrussee/caveman) | `caveman`, `caveman-ultra` | Token-saving terse voice + extreme DM/channel compression variant (`caveman-ultra`). |
+| [`blader/humanizer`](https://github.com/blader/humanizer) | `humanizer` | `v4.0.0` adapted with Indonesian + English AI-tell patterns and Embedded mode. |
+| [`Panniantong/Agent-Reach`](https://github.com/Panniantong/Agent-Reach) | `agent-reach` | Read-only CLI `v1.6.1` wrapper for multi-platform search/transcripts/web fallback. |
