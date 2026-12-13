@@ -17,7 +17,7 @@ Build and critique UI directly in Figma Desktop, or connect reliably to FigCraft
 
 | Skill | Role | Pairs With | Link |
 | :--- | :--- | :--- | :--- |
-| **`figma-ui-build`** | Build UI frames, auto-layout, nested radii, components, and variants via `gethopp/figma-mcp-bridge` (includes ACP HTTP RPC fallback & timeout guards). | `figma-ui-audit` *(+ `ui-ux-pro-max`)* | [`skills/figma-ui-build/`](skills/figma-ui-build/SKILL.md) |
+| **`figma-ui-build`** | Build UI frames, auto-layout, nested radii, components, and variants via `gethopp/figma-mcp-bridge` (includes ACP HTTP RPC fallback & timeout guards). | `figma-ui-audit` | [`skills/figma-ui-build/`](skills/figma-ui-build/SKILL.md) |
 | **`figma-ui-audit`** | Audit Figma frames or screenshots across contrast (WCAG AA), cognitive load, spacing, states, and anti-slop rules with `P0–P3` scoring. | `figma-ui-build` | [`skills/figma-ui-audit/`](skills/figma-ui-audit/SKILL.md) |
 | **`figcraft-mcp-connect`** | Connect, verify port `7979`, recover control channels, and target active tabs in FigCraft MCP (`--attach`) without netstat false negatives. | Standalone *(FigCraft workflow)* | [`skills/figcraft-mcp-connect/`](skills/figcraft-mcp-connect/SKILL.md) |
 
@@ -27,7 +27,7 @@ Clarify messy requests, stress-test plans, or turn open questions into async for
 | Skill | Role | Pairs With | Link |
 | :--- | :--- | :--- | :--- |
 | **`wait-what`** | Stop and re-pitch when instructions are ambiguous, conflicting, or unclear *(auto-trigger enabled)*. | `grilling`, `to-questionnaire` | [`skills/wait-what/`](skills/wait-what/SKILL.md) |
-| **`grilling`** | Relentless design-tree interview to stress-test plans or brainstorm approaches *(merged upstream `1fffdf0` + `brainstorm` trigger)*. | `wait-what` | [`skills/grilling/`](skills/grilling/SKILL.md) |
+| **`grilling`** | Relentless design-tree interview to stress-test plans or brainstorm approaches *(merged upstream `1fffdf0` + `brainstorm` trigger)*. | `wait-what`, `codebase-design` | [`skills/grilling/`](skills/grilling/SKILL.md) |
 | **`to-questionnaire`** | Turn unresolved decisions into a structured Markdown questionnaire for async or third-party fill-in *(auto-trigger enabled)*. | `wait-what` | [`skills/to-questionnaire/`](skills/to-questionnaire/SKILL.md) |
 
 ### 3. Mobile Development & Device Debugging
@@ -49,7 +49,7 @@ Tools for agents to reach external platforms and communicate efficiently.
 
 | Skill | Role | Pairs With | Link |
 | :--- | :--- | :--- | :--- |
-| **`agent-reach`** | Read-only CLI wrapper for [`Panniantong/Agent-Reach`](https://github.com/Panniantong/Agent-Reach) v1.6.1 — web, YouTube transcripts, GitHub, Reddit, X, LinkedIn, Instagram, Facebook, Bilibili, V2EX, and more. JSON output. | `research`, `find-skills` | [`skills/agent-reach/`](skills/agent-reach/SKILL.md) |
+| **`agent-reach`** | Read-only CLI wrapper for [`Panniantong/Agent-Reach`](https://github.com/Panniantong/Agent-Reach) v1.6.1 — web, YouTube transcripts, GitHub, Reddit, X, LinkedIn, Instagram, Facebook, Bilibili, V2EX, and more. JSON output. | Standalone *(read-only platform CLI)* | [`skills/agent-reach/`](skills/agent-reach/SKILL.md) |
 | **`caveman`** | Terse voice from [`JuliusBrussee/caveman`](https://github.com/JuliusBrussee/caveman) — answer first, fluff gone, every technical fact kept. Trigger: `/caveman`, "be brief". | `caveman-ultra`, `humanizer` | [`skills/caveman/`](skills/caveman/SKILL.md) |
 | **`caveman-ultra`** | Extreme compression for DM/channel status — max char savings, zero data loss. Mandatory for 11 agents (Executor, Reviewer, Documenter, etc.). | `caveman` | [`skills/caveman-ultra/`](skills/caveman-ultra/SKILL.md) |
 
@@ -58,8 +58,8 @@ Deep module vocabulary and AI-tell removal for prose.
 
 | Skill | Role | Pairs With | Link |
 | :--- | :--- | :--- | :--- |
-| **`codebase-design`** | Shared vocabulary for deep modules (interface, seam, testability, AI-navigability) from [`mattpocock/skills`](https://github.com/mattpocock/skills). Use for "architect this", "design this". | `grilling`, `to-spec`, `implement-spec`, `code-review` | [`skills/codebase-design/`](skills/codebase-design/SKILL.md) |
-| **`humanizer`** | Rewrite AI-sounding text to read like the writer (Indonesian/English). Removes: not-X-but-Y, forced triads, dashes everywhere, sales language, stock AI words. Embedded mode in 10 agents. | `caveman`, `pstack-unslop` | [`skills/humanizer/`](skills/humanizer/SKILL.md) |
+| **`codebase-design`** | Shared vocabulary for deep modules (interface, seam, testability, AI-navigability) from [`mattpocock/skills`](https://github.com/mattpocock/skills). Use for "architect this", "design this". | `grilling`, `wait-what` | [`skills/codebase-design/`](skills/codebase-design/SKILL.md) |
+| **`humanizer`** | Rewrite AI-sounding text to read like the writer (Indonesian/English). Removes: not-X-but-Y, forced triads, dashes everywhere, sales language, stock AI words. Embedded mode in 10 agents. | `caveman`, `caveman-ultra` | [`skills/humanizer/`](skills/humanizer/SKILL.md) |
 
 ---
 
